@@ -109,8 +109,8 @@ interface Port-Channel1
 ## Скриншоты проверок на устройствах:
 
 ### Leaf-1:  <br>
-<img src="Sh+ping/Leaf-2 sho mac-ip.png" alt="Leaf-1-Mac-addr" width="600">  <br>
-<img src="Sh+ping/Leaf-2-sho evpn instance.png" alt="Leaf-1-sh-bgp" width="600">  <br>
-<img src="Sh+ping/Host-sh-po-ping.png" alt="Leaf-1-sh-bgp" width="600">  <br>
+<img src="Sh+ping/leaf-2 sho mac-ip.png" alt="sho mac-ip" width="600">  <br>
+<img src="Sh+ping/leaf-2-sho evpn instance.png" alt="sho evpn instance" width="600">  <br>
+<img src="Sh+ping/Host-sh-po-ping.png" alt="Host-sh-po-ping" width="600">  <br>
 
 
