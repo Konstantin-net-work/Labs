@@ -102,13 +102,12 @@ interface Port-Channel1
 | Leaf-3     | 192.168.2.0/24 | 192.168.2.4   | PC-3-3   |   20  |
 | Leaf-1+2   | 192.168.2.0/24 | 192.168.2.10  | HOST-1   |   20  |
 
-
+## Проверка пингом с выключением интерфейсов
 
 <img src="Sh+ping/Ping-from-host-1.png" alt="проверка 1" width="600">
 
 ## Скриншоты проверок на устройствах:
 
-### Leaf-1:  <br>
 <img src="Sh+ping/leaf-2 sho mac-ip.png" alt="sho mac-ip" width="600">  <br>
 <img src="Sh+ping/leaf-2-sho evpn instance.png" alt="sho evpn instance" width="600">  <br>
 <img src="Sh+ping/Host-sh-po-ping.png" alt="Host-sh-po-ping" width="600">  <br>
