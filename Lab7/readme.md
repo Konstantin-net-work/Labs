@@ -104,13 +104,13 @@ interface Port-Channel1
 
 
 
-<img src="Tests/PC-1-ping.png" alt="проверка 1" width="600">
+<img src="Sh+ping/Ping-from-host-1.png" alt="проверка 1" width="600">
 
 ## Скриншоты проверок на устройствах:
 
 ### Leaf-1:  <br>
-<img src="Tests/Leaf-1-sh-vxlan-vni.png" alt="Leaf-1-Mac-addr" width="600">  <br>
-<img src="Tests/Leaf-1-sh-ip-route-vrf.png" alt="Leaf-1-sh-bgp" width="600">  <br>
-
+<img src="Sh+ping/Leaf-2 sho mac-ip.png" alt="Leaf-1-Mac-addr" width="600">  <br>
+<img src="Sh+ping/Leaf-2-sho evpn instance.png" alt="Leaf-1-sh-bgp" width="600">  <br>
+<img src="Sh+ping/Host-sh-po-ping.png" alt="Leaf-1-sh-bgp" width="600">  <br>
 
 
