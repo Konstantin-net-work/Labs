@@ -1,12 +1,11 @@
-# Домашняя работа №5
-## VXLAN. Multihoming
+# Домашняя работа №8
+## VxLAN. Routing.
 
 **Цель:**  
-Настроить отказоустойчивое подключение клиентов с использованием EVPN Multihoming.
+реализовать передачу суммарных префиксов через EVPN route-type 5.
 ### План работ:
-1. Подключите клиентов 2-я линками к различным Leaf
-2. Настроите агрегированный канал со стороны клиента
-3. Настроите multihoming для работы в Overlay сети. 
+1. Разместите двух "клиентов" в разных VRF в рамках одной фабрики.
+2. Настроите маршрутизацию между клиентами через внешнее устройство (граничный роутер\фаерволл\etc)
 
 <div align="center">
   <img src="схема.png" alt="Схема CLOS" width="600">
@@ -36,25 +35,29 @@
 | Leaf-1     | 65121  |
 | Leaf-2     | 65122  |
 | Leaf-3     | 65123  |
+| "NGFW"     | 65200  |
 
-## Добавлено устройство HOST-1 и его интерфейсы настроены в Port-channel 
+## На Leaf-1 добавлен VRF-1 а так же настроено VPN
 
 ```bash
-interface Port-Channel1
-   description po-to-leafs
-   switchport mode trunk
-!
-interface Ethernet1
-   description -to-leaf-1-et5
-   switchport mode trunk
-   channel-group 1 mode active
-!
-interface Ethernet2
-   description -to-leaf-2-et5
-   switchport mode trunk
-   channel-group 1 mode active
-!
+vrf VRF-1
+      rd 10.1.2.1:10101
+      route-target import evpn 10101:10101
+      route-target export evpn 10101:10101
+      redistribute connected
 ```
+Добавлен vni для VRF-1
+```bash
+interface Vxlan1
+   vxlan source-interface Loopback1
+   vxlan udp-port 4789
+   vxlan vlan 10 vni 10010
+   vxlan vlan 20 vni 10020
+   vxlan vlan 30 vni 10030
+   vxlan vrf SUBS vni 10100
+   vxlan vrf VRF-1 vni 10101
+```  
+   
 так же настроен ip адрес на интерфейс vlan 20 для проверок
 
 ```bash
@@ -94,13 +97,11 @@ interface Port-Channel1
 
 | Устройство | Подсеть ПК     | IP-адрес ПК   | Имя ПК   | VLAN  |
 |------------|----------------|---------------|----------|-------|
-| Leaf-1     | 192.168.1.0/24 | 192.168.1.2   | PC-1     |   10  |
-| Leaf-1     | 192.168.2.0/24 | 192.168.2.2   | PC-1-1   |   20  |
-| Leaf-2     | 192.168.1.0/24 | 192.168.1.3   | PC-2     |   10  |
-| Leaf-2     | 192.168.2.0/24 | 192.168.2.3   | PC-2-2   |   20  |
-| Leaf-3     | 192.168.1.0/24 | 192.168.1.4   | PC-3     |   10  |
-| Leaf-3     | 192.168.2.0/24 | 192.168.2.4   | PC-3-3   |   20  |
-| Leaf-1+2   | 192.168.2.0/24 | 192.168.2.10  | HOST-1   |   20  |
+| Leaf-1     |192.168.168.0/24| 192.168.168.2 | PC-1-1   | VRF-1 |
+| Leaf-2     |192.168.169.0/24| 192.168.169.2 | PC-2     | VRF-2 |
+| Leaf-2     |192.168.169.0/24| 192.168.169.3 | PC-2-2   | VRF-2 |
+
+
 
 ## Проверка пингом с выключением интерфейсов
 
