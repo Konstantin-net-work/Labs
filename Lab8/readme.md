@@ -38,7 +38,14 @@
 | "NGFW"     | 65200  |
 
 ## На Leaf-1 добавлен VRF-1 а так же настроено VPN
-
+```bash
+vrf instance VRF-1
+```
+```bash
+interface Vlan30
+   vrf VRF-1
+   ip address 192.168.168.1/24
+```
 ```bash
 vrf VRF-1
       rd 10.1.2.1:10101
@@ -56,15 +63,9 @@ interface Vxlan1
    vxlan vlan 30 vni 10030
    vxlan vrf SUBS vni 10100
    vxlan vrf VRF-1 vni 10101
-```  
-   
-так же настроен ip адрес на интерфейс vlan 20 для проверок
-
-```bash
-interface Vlan20
-   ip address 192.168.2.10/24
 ```
 
+   
 ## На leaf-1 и leaf-2 интерфейсы связанные с HOST-1 так же настроены в port-chanel
 Leaf-1
 ```bash
