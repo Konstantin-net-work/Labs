@@ -1,0 +1,71 @@
+! device: NGFW (vEOS-lab, EOS-4.33.1.1F)
+!
+! boot system flash:/vEOS-lab.swi
+!
+no aaa root
+!
+no service interface inactive port-id allocation disabled
+!
+transceiver qsfp default-mode 4x10G
+!
+service routing protocols model multi-agent
+!
+hostname NGFW
+!
+spanning-tree mode mstp
+!
+system l1
+   unsupported speed action error
+   unsupported error-correction action error
+!
+vlan 10
+   name Subs-vlan-10
+!
+vlan 20
+   name Subs-vlan-20
+!
+vlan 30
+   name VRF-1
+!
+vlan 40
+   name VRF-2
+!
+interface Ethernet1
+   description to-VRF-1
+   no switchport
+   ip address 10.1.3.1/31
+!
+interface Ethernet2
+   description to-VRF-2
+   no switchport
+   ip address 10.1.3.3/31
+!
+interface Ethernet3
+!
+interface Management1
+!
+ip routing
+!
+router bgp 65200
+   router-id 10.1.3.1
+   neighbor 10.1.3.0 remote-as 65123
+   neighbor 10.1.3.0 as-path remote-as replace out
+   neighbor 10.1.3.0 description VRF-1
+   neighbor 10.1.3.2 remote-as 65123
+   neighbor 10.1.3.2 as-path remote-as replace out
+   neighbor 10.1.3.2 description VRF-2
+   network 192.168.168.0/24
+   network 192.168.169.0/24
+   aggregate-address 192.168.168.0/23 summary-only
+!
+router multicast
+   ipv4
+      software-forwarding kernel
+   !
+   ipv6
+      software-forwarding kernel
+!
+router ospf 1
+   max-lsa 12000
+!
+end
