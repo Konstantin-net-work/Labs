@@ -64,7 +64,7 @@ interface Vxlan1
    vxlan vrf SUBS vni 10100
    vxlan vrf VRF-1 vni 10101
 ```
-
+## На Leaf-2 так же добавлен VRF-2
    
 ## На leaf-1 и leaf-2 интерфейсы связанные с HOST-1 так же настроены в port-chanel
 Leaf-1
