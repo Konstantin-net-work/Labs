@@ -164,7 +164,9 @@ router bgp 65110
 
 ## "причина" добавления команды на Spine-коммутаторах
 <img src="tests/Spine-1-sh-bgp-evpn.png" alt="Spine-1-sh-bgp-evpn" width="600">  <br>
+## Вывод маршрутов на Leaf-3
 <img src="tests/Leaf-3-sh-route.png" alt="sho evpn instance" width="600">  <br>
+## Вывад команды "sh ip bgp" на коммутаторе "NGFW"
 <img src="tests/NGFW-sh-ip-bgp.png" alt="Host-sh-po-ping" width="600">  <br>
 
 
