@@ -160,12 +160,11 @@ router bgp 65110
 
 ## Проверка пингом
 
-<img src="Sh+ping/Ping-from-host-1.png" alt="проверка 1" width="600">
+<img src="tests/PC-3-ping-trace.png" alt="проверка 1" width="600">
 
-## Скриншоты проверок на устройствах:
-
-<img src="Sh+ping/leaf-2 sho mac-ip.png" alt="sho mac-ip" width="600">  <br>
-<img src="Sh+ping/leaf-2-sho evpn instance.png" alt="sho evpn instance" width="600">  <br>
-<img src="Sh+ping/Host-sh-po-ping.png" alt="Host-sh-po-ping" width="600">  <br>
+## "причина" добавления команды на Spine-коммутаторах
+<img src="tests/Spine-1-sh-bgp-evpn.png" alt="Spine-1-sh-bgp-evpn" width="600">  <br>
+<img src="tests/Leaf-3-sh-route.png" alt="sho evpn instance" width="600">  <br>
+<img src="tests/NGFW-sh-ip-bgp.png" alt="Host-sh-po-ping" width="600">  <br>
 
 
