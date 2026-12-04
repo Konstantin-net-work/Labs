@@ -56,6 +56,7 @@ vrf VRF-1
 Добавлен vni для VRF-1
 ```bash
 interface Vxlan1
+      vxlan vrf VRF-2 vni 10102
    vxlan source-interface Loopback1
    vxlan udp-port 4789
    vxlan vlan 10 vni 10010
@@ -65,35 +66,85 @@ interface Vxlan1
    vxlan vrf VRF-1 vni 10101
 ```
 ## На Leaf-2 так же добавлен VRF-2
-   
-## На leaf-1 и leaf-2 интерфейсы связанные с HOST-1 так же настроены в port-chanel
-Leaf-1
 ```bash
-interface Ethernet5
-   description link-to-Host
-   switchport mode trunk
-   channel-group 1 mode active
+vrf instance VRF-2
 ```
-Leaf-2
 ```bash
-interface Ethernet5
-   description link-to-Host-2
-   switchport mode trunk
-   channel-group 1 mode active
+interface Vlan40
+   vrf VRF-2
+   ip address 192.168.169.1/24
 ```
-Так же на leaf-1 и leaf-2 настроен интерфейс po1 с идентичными параметрами  кроме параметра "веса" для "ручного" выбора DF устройства. (leaf-1 = 50, leaf-2 = 20) 
 ```bash
-interface Port-Channel1
-   description to-Host-PO
-   switchport mode trunk
-   !
-   evpn ethernet-segment
-      identifier 0000:0000:0000:0000:0001
-      designated-forwarder election algorithm preference 20
-      route-target import 00:00:00:00:00:01
-   lacp system-id 1111.1111.1111
+interface Vxlan1
+      vxlan vrf VRF-2 vni 10102
 ```
+```bash
+   vrf VRF-2
+      rd 10.1.2.2:10102
+      route-target import evpn 10102:10102
+      route-target export evpn 10102:10102
+      redistribute connected
+```  
+## На leaf-3 добавлены оба VRF а так же настроена BGP связанность с коммутатором "NGFW"
 
+```bash
+vrf instance VRF-1
+!
+vrf instance VRF-2
+```
+```bash
+   vrf VRF-1
+      rd 10.1.2.3:10101
+      route-target import evpn 10101:10101
+      route-target export evpn 10101:10101
+      neighbor 10.1.3.1 remote-as 65200
+      neighbor 10.1.3.1 description VRF-1
+      no neighbor 10.1.3.1 allowas-in
+   !
+   vrf VRF-2
+      rd 10.1.2.3:10102
+      route-target import evpn 10102:10102
+      route-target export evpn 10102:10102
+      neighbor 10.1.3.3 remote-as 65200
+      neighbor 10.1.3.3 description VRF-2
+      no neighbor 10.1.3.3 allowas-in
+```
+```bash
+interface Vxlan1
+   vxlan vrf VRF-1 vni 10101
+   vxlan vrf VRF-2 vni 10102
+```
+## "NGFW"
+
+```bash
+router bgp 65200
+   router-id 10.1.3.1
+   neighbor 10.1.3.0 remote-as 65123
+   neighbor 10.1.3.0 as-path remote-as replace out
+   neighbor 10.1.3.0 description VRF-1
+   neighbor 10.1.3.2 remote-as 65123
+   neighbor 10.1.3.2 as-path remote-as replace out
+   neighbor 10.1.3.2 description VRF-2
+   network 192.168.168.0/24
+   network 192.168.169.0/24
+   aggregate-address 192.168.168.0/23 summary-only
+```
+```bash
+interface Ethernet1
+   description to-VRF-1
+   no switchport
+   ip address 10.1.3.1/31
+!
+interface Ethernet2
+   description to-VRF-2
+   no switchport
+   ip address 10.1.3.3/31
+```
+## Так же на Spine-коммутаторах добавлена команда neighbor LEAFS-LO allowas-in 1 - разрешающая в маршруте свою AS в одном экземпляре
+```bash
+router bgp 65110
+    neighbor LEAFS-LO allowas-in 1
+```
 После настройки интерфейсов PC была проведена проверка связанности ping'ом.
 
 | Устройство | Подсеть ПК     | IP-адрес ПК   | Имя ПК   | VLAN  |
